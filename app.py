@@ -12,7 +12,14 @@ from dotenv import load_dotenv
 
 # ---------- CONFIG ----------
 load_dotenv()
+
+# Works locally (.env) and on Streamlit Cloud (st.secrets)
 HF_TOKEN = os.getenv("HF_TOKEN")
+if not HF_TOKEN:
+    try:
+        HF_TOKEN = st.secrets["HF_TOKEN"]
+    except Exception:
+        HF_TOKEN = None
 LLM_MODEL = "meta-llama/Llama-3.1-8B-Instruct"
 CHECKPOINT_PATH = "improved_resnet18.pt"
 IMG_SIZE = 224
